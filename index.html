@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Keamanan Akun • E-Parkir POS Enterprise</title>
+  <style>
+    :root {
+      --bg-primary: #050914;
+      --bg-secondary: #0b1324;
+      --card-bg: #0f172a;
+      --card-elevated: #131f38;
+      --input-bg: #070d19;
+      --border-subtle: #1e293b;
+      --border-strong: #2b3a52;
+      --accent: #0284c7;
+      --accent-bright: #38bdf8;
+      --accent-hover: #0369a1;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(2, 132, 199, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(14, 165, 233, 0.10), transparent 45%),
+        var(--bg-primary);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+    }
+
+    .topbar {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto 18px auto;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .env-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: rgba(2, 132, 199, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .main-container {
+      max-width: 880px;
+      width: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .main-container {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .account-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 18px;
+    }
+
+    .account-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .account-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .token-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .token-badge.valid {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .token-badge.invalid {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .account-email {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      height: 46px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0 58px 0 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    .btn-eye {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .strength-box {
+      margin-top: 8px;
+    }
+
+    .strength-bar {
+      height: 5px;
+      width: 100%;
+      background: #162033;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--danger);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .strength-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: none;
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-box.error {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(127, 29, 29, 0.18);
+    }
+
+    .alert-box.success {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(20, 83, 45, 0.22);
+    }
+
+    .side-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .policy-item {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .policy-item strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .spec-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .spec-k {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .spec-v {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-top: 3px;
+    }
+
+    .footer {
+      max-width: 880px;
+      width: 100%;
+      margin: 18px auto 0 auto;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="brand-mark">EP</div>
+      <div>
+        <div class="brand-title">E-Parkir POS Enterprise</div>
+        <div class="brand-sub">Access &amp; Credential Security Gateway</div>
+      </div>
+    </div>
+    <span class="env-pill">Security Portal</span>
+  </header>
+
+  <main class="main-container">
+    <section class="panel">
+      <div class="eyebrow">Pemulihan Akses Akun</div>
+      <h1>Atur Ulang Kata Sandi</h1>
+      <p class="desc">
+        Perbarui kata sandi akun operator, kasir, atau pengelola lokasi parkir Anda secara aman.
+      </p>
+
+      <div class="account-card">
+        <div class="account-top">
+          <span class="account-label">Akun Terdaftar</span>
+          <span class="token-badge" id="tokenBadge">MEMERIKSA</span>
+        </div>
+        <div class="account-email" id="emailInfo">Memvalidasi tautan reset kata sandi...</div>
+      </div>
+
+      <form id="resetForm" novalidate>
+        <div class="field-group">
+          <label for="newPassword">Kata Sandi Baru</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="Minimal 6 karakter"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            />
+            <button type="button" class="btn-eye" data-target="newPassword">Lihat</button>
+          </div>
+          <div class="strength-box">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="strength-text" id="strengthText">Kekuatan sandi: masukkan kata sandi baru</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Konfirmasi Kata Sandi Baru</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Ketik ulang kata sandi baru"
+              autocomplete="new-password"
+              required
+              minlength="6"
+            />
+            <button type="button" class="btn-eye" data-target="confirmPassword">Lihat</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="btnSimpan">
+          Simpan &amp; Aktifkan Kata Sandi Baru
+        </button>
+      </form>
+
+      <div class="alert-box" id="statusBox"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="side-title">Standar Keamanan Operasional</div>
+      <ul class="policy-list">
+        <li class="policy-item">
+          <strong>Pisahkan Kredensial Petugas &amp; Admin</strong>
+          Gunakan kata sandi yang kuat dan unik agar akses pengaturan tarif, transaksi, serta konfigurasi sistem tetap terjaga.
+        </li>
+        <li class="policy-item">
+          <strong>Tautan Sekali Pakai &amp; Terbatas</strong>
+          Setiap tautan reset sandi hanya berlaku untuk satu kali pemulihan dalam batas waktu tertentu.
+        </li>
+        <li class="policy-item">
+          <strong>Login Ulang di Perangkat POS</strong>
+          Setelah berhasil disimpan, masuk kembali ke aplikasi E-Parkir POS menggunakan kata sandi yang baru diperbarui.
+        </li>
+      </ul>
+
+      <div class="spec-grid">
+        <div class="spec-box">
+          <div class="spec-k">Platform</div>
+          <div class="spec-v">E-Parkir POS</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">Autentikasi</div>
+          <div class="spec-v">Firebase Auth</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    E-Parkir POS System • Manajemen Parkir Komersial &amp; Enterprise • Seluruh sesi pemulihan dilindungi enkripsi HTTPS.
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+    const oobCode = params.get("oobCode");
+    const apiKey = params.get("apiKey");
+
+    const emailInfo = document.getElementById("emailInfo");
+    const tokenBadge = document.getElementById("tokenBadge");
+    const statusBox = document.getElementById("statusBox");
+    const btnSimpan = document.getElementById("btnSimpan");
+    const form = document.getElementById("resetForm");
+    const newPasswordInput = document.getElementById("newPassword");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const strengthFill = document.getElementById("strengthFill");
+    const strengthText = document.getElementById("strengthText");
+
+    function setStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = "alert-box show" + (type ? " " + type : "");
+    }
+
+    function setBadge(text, stateClass = "") {
+      tokenBadge.textContent = text;
+      tokenBadge.className = "token-badge" + (stateClass ? " " + stateClass : "");
+    }
+
+    function updateStrength(pass) {
+      let score = 0;
+      if (pass.length >= 6) score += 1;
+      if (pass.length >= 10) score += 1;
+      if (/[A-Z]/.test(pass) && /[a-z]/.test(pass)) score += 1;
+      if (/\d/.test(pass) && /[^A-Za-z0-9]/.test(pass)) score += 1;
+
+      if (!pass) {
+        strengthFill.style.width = "0%";
+        strengthFill.style.backgroundColor = "#ef4444";
+        strengthText.textContent = "Kekuatan sandi: masukkan kata sandi baru";
+        return;
+      }
+
+      if (score <= 1) {
+        strengthFill.style.width = "30%";
+        strengthFill.style.backgroundColor = "#ef4444";
+        strengthText.textContent = "Kekuatan sandi: Lemah (gunakan minimal 8-10 karakter)";
+      } else if (score === 2) {
+        strengthFill.style.width = "65%";
+        strengthFill.style.backgroundColor = "#f59e0b";
+        strengthText.textContent = "Kekuatan sandi: Sedang";
+      } else {
+        strengthFill.style.width = "100%";
+        strengthFill.style.backgroundColor = "#22c55e";
+        strengthText.textContent = "Kekuatan sandi: Kuat";
+      }
+    }
+
+    newPasswordInput.addEventListener("input", (e) => {
+      updateStrength(e.target.value);
+    });
+
+    document.querySelectorAll(".btn-eye").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        const hidden = target.type === "password";
+        target.type = hidden ? "text" : "password";
+        btn.textContent = hidden ? "Sembunyi" : "Lihat";
+      });
+    });
+
+    async function verifikasiTautan() {
+      if (!oobCode || !apiKey) {
+        emailInfo.textContent = "Parameter kode pemulihan tidak ditemukan pada tautan.";
+        setBadge("TIDAK VALID", "invalid");
+        btnSimpan.disabled = true;
+        setStatus("Tautan reset kata sandi tidak lengkap atau sudah kedaluwarsa. Silakan minta tautan baru dari aplikasi.", "error");
+        return;
+      }
+
+      if (mode && mode !== "resetPassword") {
+        emailInfo.textContent = "Jenis aksi tidak didukung di halaman ini (" + mode + ").";
+        setBadge("AKSI LAIN", "invalid");
+        btnSimpan.disabled = true;
+        setStatus("Tautan ini bukan untuk reset kata sandi.", "error");
+        return;
+      }
+
+      try {
+        const res = await fetch(
+          `https://identitytoolkit.googleapis.com/v1/accounts:resetPassword?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ oobCode })
+          }
+        );
+        const data = await res.json();
+
+        if (res.ok && data.email) {
+          emailInfo.textContent = data.email;
+          setBadge("TERVERIFIKASI", "valid");
+        } else {
+          emailInfo.textContent = "Tautan perlu divalidasi ulang saat penyimpanan";
+          setBadge("PERLU CEK", "invalid");
+          if (data.error && data.error.message) {
+            setStatus("Informasi tautan: " + data.error.message, "error");
+          }
+        }
+      } catch (_err) {
+        emailInfo.textContent = "Siap memproses pemulihan kata sandi";
+        setBadge("SIAP", "valid");
+      }
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const newPassword = newPasswordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      if (newPassword.length < 6) {
+        setStatus("Kata sandi minimal harus 6 karakter.", "error");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        setStatus("Konfirmasi kata sandi tidak cocok dengan kata sandi baru.", "error");
+        return;
+      }
+      if (!oobCode || !apiKey) {
+        setStatus("Kode pemulihan (oobCode/apiKey) tidak valid.", "error");
+        return;
+      }
+
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = "Menyimpan Kata Sandi...";
+
+      try {
+        const res = await fetch(
+          `https://identitytoolkit.googleapis.com/v1/accounts:resetPassword?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ oobCode, newPassword })
+          }
+        );
+        const data = await res.json();
+
+        if (res.ok) {
+          form.reset();
+          updateStrength("");
+          setBadge("SELESAI", "valid");
+          setStatus(
+            "Kata sandi berhasil diperbarui. Silakan kembali ke aplikasi E-Parkir POS dan login menggunakan kata sandi baru.",
+            "success"
+          );
+        } else {
+          const pesanError = data.error?.message || "Gagal memperbarui kata sandi.";
+          setBadge("GAGAL", "invalid");
+          setStatus("Pembaruan gagal: " + pesanError, "error");
+          btnSimpan.disabled = false;
+        }
+      } catch (_err) {
+        setStatus("Koneksi terganggu saat menghubungi layanan autentikasi.", "error");
+        btnSimpan.disabled = false;
+      } finally {
+        btnSimpan.textContent = "Simpan & Aktifkan Kata Sandi Baru";
+      }
+    });
+
+    verifikasiTautan();
+  </script>
+</body>
+</html>
